@@ -12,7 +12,6 @@
       --paper: #fff;
       --ink: #282629;
       --muted: #706b6c;
-      --gold: #b89a65;
       --line: #dedbdd;
     }
     * { box-sizing: border-box; }
@@ -35,32 +34,21 @@
       border-top: 5px solid var(--burgundy);
       border-bottom: 1px solid #ddd;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .university-seal {
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .university-wordmark {
       display: block;
-      width: 68px;
-      height: 68px;
-      flex: 0 0 auto;
-      object-fit: cover;
-      border: 1px solid #dedbdd;
-      background: #fff;
+      width: 248px;
+      max-width: 32vw;
+      height: auto;
+      flex: 0 1 248px;
+      object-fit: contain;
     }
-    .brand-mark {
-      width: 58px; height: 58px;
-      display: grid; place-items: center;
-      border: 1px solid var(--burgundy);
-      outline: 1px solid var(--gold);
-      outline-offset: -5px;
-      color: #fff;
-      background: var(--burgundy);
-      font-family: Georgia, serif;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -2px;
-      position: relative;
+    .brand-divider {
+      height: 42px;
+      border-left: 1px solid #d6d1d2;
     }
-    .brand strong { display: block; color: var(--burgundy); font-family: Georgia, serif; font-size: 19px; letter-spacing: 1px; }
-    .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: 1.8px; }
+    .brand strong { display: block; color: var(--burgundy); font-family: Georgia, serif; font-size: 17px; letter-spacing: 1px; }
+    .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; letter-spacing: 1.1px; }
     .case-badge {
       text-align: right;
       color: var(--burgundy);
@@ -472,8 +460,11 @@
       .choice-screen, .success-screen { min-height: calc(100vh - 120px); }
       .success-inner { min-height: calc(100vh - 120px); }
       .case-badge { display: none; }
-      .brand-mark { width: 46px; height: 46px; }
-      .university-seal { width: 52px; height: 52px; }
+      .brand { gap: 8px; }
+      .university-wordmark { width: min(170px, 43vw); max-width: 170px; }
+      .brand-divider { height: 36px; }
+      .brand strong { font-size: 14px; }
+      .brand small { font-size: 7px; letter-spacing: .7px; }
       .case-data div { grid-template-columns: 100px 1fr; }
       footer { padding-right: 8px; padding-left: 8px; }
     }
@@ -490,11 +481,11 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <img class="university-seal" src="./%EB%8C%80%EC%A7%80%203-100.jpg" alt="Kwangwoon University official seal">
-      <div class="brand-mark">TD</div>
+      <img class="university-wordmark" src="./kwangwoon-seal-wordmark.png" alt="Kwangwoon University seal and Korean and English wordmark">
+      <span class="brand-divider" aria-hidden="true"></span>
       <div>
         <strong>TEAM DONGPIL</strong>
-        <small>EC2 · STUDENT PROJECT</small>
+        <small>UNOFFICIAL · EC2 STUDENT PARODY</small>
       </div>
     </div>
     <div class="case-badge">
@@ -614,7 +605,7 @@
   <footer>
     Made by Team Dongpil for EC2 · Fictional parody · No personal data collected<br>
     This is not an official Kwangwoon University website or document.
-    <a class="source-note" href="https://www.kw.ac.kr/ko/life/symbol01.jsp" target="_blank" rel="noopener noreferrer">Color and layout reference: Kwangwoon University’s public visual identity page</a>
+    <a class="source-note" href="https://www.kw.ac.kr/ko/life/symbol01.jsp" target="_blank" rel="noopener noreferrer">Official identity reference: Kwangwoon University public visual identity guide</a>
   </footer>
 
   <script>
