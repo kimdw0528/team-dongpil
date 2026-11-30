@@ -3,74 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#641e32">
+  <meta name="theme-color" content="#6d2633">
   <title>The Missing Chair Incident | Team Dongpil</title>
   <style>
     :root {
-      --burgundy: #6f1d35;
-      --deep-burgundy: #4b1022;
-      --paper: #f7f4ed;
-      --ink: #252228;
-      --muted: #70676c;
-      --gold: #c9a96b;
-      --line: #d9d1c5;
+      --burgundy: #6d2633;
+      --deep-burgundy: #43141d;
+      --paper: #fff;
+      --ink: #282629;
+      --muted: #706b6c;
+      --gold: #b89a65;
+      --line: #dedbdd;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
-      background:
-        linear-gradient(rgba(74, 43, 37, .035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74, 43, 37, .035) 1px, transparent 1px),
-        #eee9df;
-      background-size: 24px 24px;
+      background: #f1f1f2;
       font-family: "Segoe UI", Arial, sans-serif;
     }
     .topbar {
-      min-height: 82px;
-      padding: 14px max(20px, calc((100vw - 1080px) / 2));
+      min-height: 88px;
+      padding: 12px max(20px, calc((100vw - 1080px) / 2));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      color: #fff;
-      background: var(--burgundy);
-      border-bottom: 5px solid #4a1021;
-      box-shadow: 0 5px 20px rgba(59, 21, 31, .12);
+      color: var(--ink);
+      background: #fff;
+      border-top: 5px solid var(--burgundy);
+      border-bottom: 1px solid #ddd;
     }
     .brand { display: flex; align-items: center; gap: 13px; }
     .brand-mark {
-      width: 54px; height: 54px;
+      width: 58px; height: 58px;
       display: grid; place-items: center;
-      border: 2px solid rgba(255,255,255,.75);
-      border-radius: 50%;
+      border: 1px solid var(--burgundy);
+      outline: 1px solid var(--gold);
+      outline-offset: -5px;
+      color: #fff;
+      background: var(--burgundy);
       font-family: Georgia, serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -2px;
       position: relative;
     }
-    .brand-mark::after {
-      content: "";
-      position: absolute; inset: 5px;
-      border: 1px dashed rgba(255,255,255,.55);
-      border-radius: 50%;
-    }
-    .brand strong { display: block; font-family: Georgia, serif; font-size: 17px; letter-spacing: .5px; }
-    .brand small { display: block; margin-top: 3px; font-size: 10px; letter-spacing: 2px; opacity: .72; }
+    .brand strong { display: block; color: var(--burgundy); font-family: Georgia, serif; font-size: 19px; letter-spacing: 1px; }
+    .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: 1.8px; }
     .case-badge {
       text-align: right;
-      font-size: 11px;
-      line-height: 1.5;
-      letter-spacing: 1.5px;
+      color: var(--burgundy);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.8;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      opacity: .86;
+    }
+    .case-badge span {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    .notice-strip {
+      min-height: 34px;
+      padding: 7px max(20px, calc((100vw - 1080px) / 2));
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      background: var(--deep-burgundy);
+      font-size: 10px;
+      letter-spacing: .45px;
+    }
+    .notice-strip strong {
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .notice-strip strong::after {
+      content: "";
+      display: inline-block;
+      height: 11px;
+      margin-left: 12px;
+      border-left: 1px solid rgba(255,255,255,.35);
     }
     main {
       width: min(1080px, calc(100% - 32px));
-      min-height: calc(100vh - 82px);
-      margin: 30px auto 18px;
+      min-height: calc(100vh - 140px);
+      margin: 26px auto 16px;
       display: grid;
       place-items: center;
     }
@@ -84,9 +109,9 @@
       max-width: 900px;
       margin: auto;
       background: var(--paper);
-      border: 1px solid #d1c8bb;
-      border-radius: 3px;
-      box-shadow: 0 18px 55px rgba(58, 43, 35, .16);
+      border: 1px solid #d6d3d4;
+      border-radius: 2px;
+      box-shadow: 0 12px 38px rgba(31, 25, 28, .10);
       position: relative;
       overflow: hidden;
     }
@@ -94,20 +119,36 @@
       content: "";
       position: absolute;
       inset: 9px;
-      border: 1px solid rgba(111,29,53,.08);
+      border: 1px solid rgba(109,38,51,.10);
       pointer-events: none;
     }
+    .document-bar {
+      min-height: 40px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #5e5759;
+      background: #f8f7f7;
+      border-bottom: 1px solid var(--line);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+    .document-bar strong { color: var(--burgundy); }
     .intro-layout {
       display: grid;
       grid-template-columns: 1.08fr .92fr;
-      min-height: 590px;
+      min-height: 550px;
     }
     .copy { padding: clamp(32px, 6vw, 68px); position: relative; z-index: 1; }
     .eyebrow {
       color: var(--burgundy);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 2.8px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
     h1, h2 {
@@ -116,25 +157,49 @@
       line-height: .98;
       letter-spacing: -1.5px;
     }
-    h1 { font-size: clamp(48px, 7vw, 78px); }
+    h1 {     font-size: clamp(44px, 6.4vw, 70px); }
     h2 { font-size: clamp(38px, 6vw, 64px); }
     .copy p {
       max-width: 540px;
-      color: #514a4e;
+      color: #514d4e;
       font-family: Georgia, serif;
-      font-size: 17px;
-      line-height: 1.72;
+      font-size: 16px;
+      line-height: 1.7;
     }
+    .case-data {
+      width: 100%;
+      max-width: 500px;
+      margin: 24px 0 16px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+    }
+    .case-data div {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eeeced;
+    }
+    .case-data div:last-child { border-bottom: 0; }
+    .case-data dt {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .case-data dd { margin: 0; color: var(--ink); }
     .stamp {
       display: inline-block;
       margin-top: 8px;
-      padding: 8px 12px 7px;
+      padding: 7px 10px 6px;
       color: var(--burgundy);
-      border: 2px solid var(--burgundy);
-      transform: rotate(-2deg);
-      font-size: 12px;
+      border: 1.5px solid var(--burgundy);
+      transform: rotate(-1deg);
+      font-size: 10px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       opacity: .82;
     }
@@ -144,8 +209,8 @@
       place-items: center;
       padding: 35px;
       background:
-        radial-gradient(circle at 50% 65%, rgba(111,29,53,.13), transparent 35%),
-        linear-gradient(145deg, #e8e1d5, #f9f6ef);
+        radial-gradient(circle at 50% 65%, rgba(109,38,51,.12), transparent 35%),
+        linear-gradient(145deg, #e9e7e5, #f8f7f5);
       border-left: 1px solid var(--line);
     }
     .evidence-card {
@@ -154,7 +219,7 @@
       padding: 16px 16px 20px;
       background: #fff;
       border: 1px solid #d6d0c6;
-      box-shadow: 7px 9px 0 rgba(111,29,53,.09);
+      box-shadow: 7px 9px 0 rgba(109,38,51,.08);
       transform: rotate(2deg);
     }
     .photo {
@@ -240,7 +305,7 @@
     .primary {
       color: #fff;
       background: var(--burgundy);
-      box-shadow: 0 8px 18px rgba(111,29,53,.18);
+      box-shadow: 0 8px 18px rgba(109,38,51,.18);
     }
     .primary:hover { background: #7d2843; transform: translateY(-2px); }
     .secondary {
@@ -341,6 +406,13 @@
     }
     .success-copy strong { color: var(--burgundy); }
     .final-note { color: var(--muted); font-size: 12px; }
+    .source-note {
+      display: block;
+      margin-top: 5px;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
     .happy-chair { transform-origin: bottom center; animation: happy .8s ease-in-out infinite alternate; }
     .confetti {
       position: absolute;
@@ -373,9 +445,12 @@
       100% { transform: translateY(620px) rotate(540deg); opacity: 0; }
     }
     @media (max-width: 760px) {
-      .topbar { min-height: 72px; }
-      main { width: min(100% - 20px, 1080px); margin-top: 10px; min-height: calc(100vh - 72px); }
-      .intro-layout { grid-template-columns: 1fr; }
+      .topbar { min-height: 72px; padding: 10px 16px; }
+      .notice-strip { padding: 8px 16px; align-items: flex-start; line-height: 1.5; }
+      .notice-strip strong { padding-top: 1px; }
+      main { width: min(100% - 20px, 1080px); margin-top: 10px; min-height: calc(100vh - 150px); }
+      .document-bar { min-height: 38px; padding: 0 16px; font-size: 9px; }
+      .intro-layout { grid-template-columns: 1fr; min-height: 0; }
       .copy { padding: 28px 24px 24px; }
       h1 { font-size: clamp(43px, 14vw, 64px); }
       .evidence-panel { min-height: 310px; border-left: 0; border-top: 1px solid var(--line); }
@@ -389,6 +464,16 @@
       .success-inner { min-height: calc(100vh - 120px); }
       .case-badge { display: none; }
       .brand-mark { width: 48px; height: 48px; }
+      .case-data div { grid-template-columns: 100px 1fr; }
+      footer { padding-right: 8px; padding-left: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -398,43 +483,58 @@
       <div class="brand-mark">TD</div>
       <div>
         <strong>TEAM DONGPIL</strong>
-        <small>UNOFFICIAL STUDENT PARODY</small>
+        <small>EC2 · STUDENT PROJECT</small>
       </div>
     </div>
     <div class="case-badge">
-      Kwangwoon University<br>
-      EC2 Incident Bureau · EC2-1214
+      UNOFFICIAL STUDENT PARODY
+      <span>Fictional case file · No university affiliation</span>
     </div>
   </header>
+  <div class="notice-strip" role="note">
+    <strong>PARODY / FICTION</strong>
+    <span>Styled as a case report for fun; this is not a university notice or official document.</span>
+  </div>
 
   <main>
     <section id="incident" class="screen active" aria-labelledby="incident-title">
-      <div class="document intro-layout">
-        <div class="copy">
-          <div class="eyebrow">Case File EC2-1214 · Highly Confidential*</div>
-          <h1 id="incident-title">THE MISSING<br>CHAIR INCIDENT</h1>
-          <p>For some reason, chairs keep disappearing from our classroom. Team Dongpil has investigated the matter and found a trail of suspiciously comfortable evidence.</p>
-          <p>The evidence is classified, the story is fictional, and the chairs would very much like to return.</p>
-          <div class="stamp">Unofficial · Not from the university</div>
-          <button class="primary proceed" id="open-case" type="button">
-            Open the classified file <span>→</span>
-          </button>
+      <div class="document">
+        <div class="document-bar">
+          <span>EC2 · FICTIONAL INCIDENT REPORT</span>
+          <strong>FILE NO. EC2-1214</strong>
         </div>
-        <div class="evidence-panel">
-          <div class="evidence-card">
-            <div class="photo">
-              <div class="chair" aria-label="Illustration of a missing chair">
-                <div class="chair-back"></div>
-                <div class="chair-seat"></div>
-                <div class="arm left"></div>
-                <div class="arm right"></div>
-                <div class="leg left"></div>
-                <div class="leg right"></div>
+        <div class="intro-layout">
+          <div class="copy">
+            <div class="eyebrow">Case Brief · Incident 01</div>
+            <h1 id="incident-title">THE MISSING<br>CHAIR INCIDENT</h1>
+            <p>Our professor has mentioned that chairs occasionally go missing from the classroom. Team Dongpil has opened a completely fictional investigation.</p>
+            <p>Our imaginary evidence points to one possible way to reunite the chairs with their classroom.</p>
+            <dl class="case-data">
+              <div><dt>Case number</dt><dd>EC2-1214</dd></div>
+              <div><dt>Prepared by</dt><dd>Team Dongpil · EC2 students</dd></div>
+              <div><dt>Purpose</dt><dd>A playful, unofficial date proposal</dd></div>
+            </dl>
+            <div class="stamp">Student parody · Fictional case</div>
+            <button class="primary proceed" id="open-case" type="button">
+              Review the case file <span>→</span>
+            </button>
+          </div>
+          <div class="evidence-panel">
+            <div class="evidence-card">
+              <div class="photo">
+                <div class="chair" aria-label="Illustration of a missing chair">
+                  <div class="chair-back"></div>
+                  <div class="chair-seat"></div>
+                  <div class="arm left"></div>
+                  <div class="arm right"></div>
+                  <div class="leg left"></div>
+                  <div class="leg right"></div>
+                </div>
               </div>
-            </div>
-            <div class="caption">
-              <span><strong>STATUS</strong><br>Recovered spiritually</span>
-              <span><strong>LOCATION</strong><br>EC2 · Unknown</span>
+              <div class="caption">
+                <span><strong>EXHIBIT A</strong><br>Illustration · Not a real photo</span>
+                <span><strong>STATUS</strong><br>Missing (in this story)</span>
+              </div>
             </div>
           </div>
         </div>
@@ -443,8 +543,12 @@
 
     <section id="choice" class="screen" aria-labelledby="choice-title">
       <div class="document choice-screen">
+        <div class="document-bar">
+          <span>EC2 · DATE PROPOSAL</span>
+          <strong>FILE NO. EC2-1214</strong>
+        </div>
         <div class="choice-inner">
-          <div class="eyebrow">Interrogation Chamber · Decision Required</div>
+          <div class="eyebrow">Section 02 · Proposed Examination Date</div>
           <h2 id="choice-title">Choose a date.<br>Save a chair.</h2>
           <div class="typewriter" id="typewriter"></div>
           <div class="choices">
@@ -469,6 +573,10 @@
 
     <section id="success" class="screen" aria-labelledby="success-title">
       <div class="document success-screen">
+        <div class="document-bar">
+          <span>EC2 · IMAGINARY CASE CLOSURE</span>
+          <strong>FILE NO. EC2-1214</strong>
+        </div>
         <div class="success-inner">
           <div class="confetti" id="confetti" aria-hidden="true"></div>
           <div class="eyebrow">Case Closed · Happiness Restored</div>
@@ -494,7 +602,8 @@
 
   <footer>
     Made by Team Dongpil for EC2 · Fictional parody · No personal data collected<br>
-    This is not an official Kwangwoon University website.
+    This is not an official Kwangwoon University website or document.
+    <a class="source-note" href="https://www.kw.ac.kr/ko/life/symbol01.jsp" target="_blank" rel="noopener noreferrer">Color and layout reference: Kwangwoon University’s public visual identity page</a>
   </footer>
 
   <script>
@@ -544,7 +653,7 @@
         piece.style.left = Math.random() * 100 + "%";
         piece.style.animationDelay = Math.random() * 2.5 + "s";
         piece.style.animationDuration = (2.3 + Math.random() * 1.8) + "s";
-        piece.style.background = ["#6f1d35", "#c9a96b", "#e8dfcf", "#a94860"][i % 4];
+        piece.style.background = ["#6d2633", "#b89a65", "#e8dfcf", "#a94860"][i % 4];
         piece.style.transform = "rotate(" + (Math.random() * 180) + "deg)";
         container.appendChild(piece);
       }
