@@ -50,7 +50,7 @@
       height: 42px;
       border-left: 1px solid #d6d1d2;
     }
-    .brand strong { display: block; color: var(--burgundy); font-size: 18px; font-weight: 800; letter-spacing: .5px; }
+    .brand strong { display: block; color: var(--burgundy); font-family: Georgia, serif; font-size: 17px; letter-spacing: 1px; }
     .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: .75rem; letter-spacing: .3px; }
     .parody-badge {
       text-align: right;
@@ -133,6 +133,7 @@
       color: #5e5759;
       background: #f8f7f7;
       border-bottom: 1px solid var(--line);
+      font-family: "Courier New", monospace;
       font-size: .875rem;
       letter-spacing: .7px;
       text-transform: uppercase;
@@ -153,8 +154,7 @@
     }
     h1, h2 {
       margin: 12px 0 18px;
-      font-family: "Segoe UI", Arial, sans-serif;
-      font-weight: 900;
+      font-family: Georgia, "Times New Roman", serif;
       line-height: 1.08;
       letter-spacing: -1.5px;
     }
@@ -163,8 +163,8 @@
     .copy p {
       max-width: 540px;
       color: var(--ink);
+      font-family: Georgia, serif;
       font-size: 1.25rem;
-      font-weight: 500;
       line-height: 1.7;
     }
     .release-data {
@@ -260,8 +260,8 @@
       border: 1px solid rgba(67,20,29,.18);
       border-radius: 14px;
       box-shadow: 0 3px 10px rgba(31,25,28,.15);
+      font-family: Georgia, serif;
       font-size: 1.125rem;
-      font-weight: 600;
       line-height: 1.35;
       text-align: center;
       z-index: 1;
@@ -324,7 +324,7 @@
       min-height: 27px;
       margin: 0 auto 24px;
       color: #62595d;
-      font-weight: 500;
+      font-family: "Courier New", monospace;
       font-size: 1rem;
       letter-spacing: .2px;
     }
@@ -357,8 +357,7 @@
       border-color: var(--burgundy);
     }
     .date-option .day { font-size: .875rem; font-weight: 900; letter-spacing: 1px; }
-    .date-option { font-family: inherit; }
-    .date-option .date { margin: 12px 0 5px; font-weight: 800; font-size: clamp(1.75rem, 3.4vw, 2.25rem); line-height: 1.25; }
+    .date-option .date { margin: 12px 0 5px; font-family: Georgia, serif; font-size: clamp(1.75rem, 3.4vw, 2.25rem); line-height: 1.25; }
     .date-option .action { font-size: 1rem; font-weight: 800; line-height: 1.6; }
     .date-option.save .action { color: #ead8c0; }
     .notice {
@@ -368,6 +367,7 @@
       align-items: center;
       justify-content: center;
       color: var(--burgundy);
+      font-family: Georgia, serif;
       font-size: 1.125rem;
       opacity: 0;
       transform: translateY(5px);
@@ -395,13 +395,13 @@
     .success-inner h2 { margin: 10px 0 14px; font-size: clamp(1.25rem, 5.1vw, 3rem); letter-spacing: -.5px; }
     .success-copy {
       max-width: 580px;
+      font-family: Georgia, serif;
       font-size: 1.375rem;
       line-height: 1.55;
     }
     .success-copy strong { color: var(--burgundy); }
     .final-note { color: var(--muted); font-size: 1rem; }
     .celebration-mark { color: #a46a0d; font-size: 2.25rem; line-height: 1.2; letter-spacing: .25em; }
-    .replay-fireworks { margin: 18px 0 8px; }
     .source-note {
       display: block;
       margin-top: 5px;
@@ -607,7 +607,6 @@
             <img class="happy-chair-photo" src="./KakaoTalk_20261201_102612428.jpg" alt="The same black mesh chair, ready to return to class">
             <p class="chair-speech">Thanks!</p>
           </div>
-          <button class="primary replay-fireworks" id="replay-fireworks" type="button">Celebrate with fireworks</button>
           <p class="final-note">The final and official exam date decision belongs to your professor.</p>
         </div>
       </div>
@@ -631,6 +630,12 @@
       screens.forEach(screen => screen.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (id === "success") {
+        createConfetti();
+        createFireworks();
+      } else {
+        stopFireworks();
+      }
     }
 
     document.getElementById("open-terms").addEventListener("click", () => {
@@ -660,13 +665,6 @@
 
     document.getElementById("choose-monday").addEventListener("click", () => {
       showScreen("success");
-      createConfetti();
-      createFireworks();
-    });
-
-    document.getElementById("replay-fireworks").addEventListener("click", () => {
-      createConfetti();
-      createFireworks({ userRequested: true });
     });
 
     function createConfetti() {
@@ -685,9 +683,8 @@
       }
     }
 
-    function createFireworks({ userRequested = false } = {}) {
+    function createFireworks() {
       stopFireworks();
-      if (reducedMotion.matches && !userRequested) return;
 
       const canvas = document.getElementById("fireworks");
       const context = canvas.getContext("2d");
@@ -740,10 +737,6 @@
       }
 
       function draw(now) {
-        if (reducedMotion.matches && !userRequested) {
-          stopFireworks();
-          return;
-        }
         if (startedAt === undefined) startedAt = previousTime = now;
         const elapsed = now - startedAt;
         const step = Math.min((now - previousTime) / (1000 / 60), 2);
