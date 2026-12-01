@@ -104,7 +104,7 @@
     }
     .screen.active { display: grid; }
     .document {
-      max-width: 900px;
+      max-width: 1080px;
       margin: auto;
       background: var(--paper);
       border: 1px solid #d6d3d4;
@@ -155,7 +155,7 @@
       line-height: .98;
       letter-spacing: -1.5px;
     }
-    h1 {     font-size: clamp(44px, 6.4vw, 70px); }
+    h1 { font-size: clamp(48px, 4.2vw, 58px); }
     h2 { font-size: clamp(38px, 6vw, 64px); }
     .copy p {
       max-width: 540px;
@@ -213,7 +213,7 @@
     }
     .evidence-card {
       width: 100%;
-      max-width: 330px;
+      max-width: 400px;
       padding: 16px 16px 20px;
       background: #fff;
       border: 1px solid #d6d0c6;
@@ -221,7 +221,7 @@
       transform: rotate(2deg);
     }
     .photo {
-      height: 280px;
+      height: 390px;
       position: relative;
       overflow: hidden;
       background: #e9e7e5;
@@ -249,16 +249,16 @@
       position: absolute;
       top: 12%;
       left: 28%;
-      max-width: 150px;
+      max-width: 190px;
       margin: 0;
-      padding: 9px 12px;
+      padding: 11px 15px;
       color: var(--deep-burgundy);
       background: #fff;
       border: 1px solid rgba(67,20,29,.18);
       border-radius: 14px;
       box-shadow: 0 3px 10px rgba(31,25,28,.15);
       font-family: Georgia, serif;
-      font-size: 12px;
+      font-size: 15px;
       line-height: 1.35;
       text-align: center;
       z-index: 1;
@@ -457,7 +457,7 @@
       .intro-layout { grid-template-columns: 1fr; min-height: 0; }
       .copy { padding: 28px 24px 24px; }
       h1 { font-size: clamp(43px, 14vw, 64px); }
-      .evidence-panel { min-height: 310px; border-left: 0; border-top: 1px solid var(--line); }
+      .evidence-panel { min-height: 310px; place-items: center; border-left: 0; border-top: 1px solid var(--line); }
       .evidence-card { max-width: 270px; }
       .photo { height: 220px; }
       .choice-inner { padding: 30px 20px; }
