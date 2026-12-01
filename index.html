@@ -222,17 +222,19 @@
     }
     .photo {
       height: 280px;
-      display: grid;
-      place-items: center;
-      background:
-        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
-        #c9c3b9;
-      background-size: 26px 26px;
       position: relative;
+      overflow: hidden;
+      background: #e9e7e5;
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
     .photo::after {
-      content: "PROOF OF LIFE";
+      content: "CHAIR PHOTO";
       position: absolute;
       right: 10px; bottom: 10px;
       padding: 5px 8px;
@@ -241,6 +243,37 @@
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 1.5px;
+      z-index: 1;
+    }
+    .chair-speech {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      max-width: 150px;
+      margin: 0;
+      padding: 9px 12px;
+      color: var(--deep-burgundy);
+      background: #fff;
+      border: 1px solid rgba(67,20,29,.18);
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(31,25,28,.15);
+      font-family: Georgia, serif;
+      font-size: 12px;
+      line-height: 1.35;
+      text-align: center;
+      z-index: 1;
+    }
+    .chair-speech::after {
+      content: "";
+      position: absolute;
+      right: 22px;
+      bottom: -7px;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-right: 1px solid rgba(67,20,29,.18);
+      border-bottom: 1px solid rgba(67,20,29,.18);
+      transform: rotate(45deg);
     }
     .chair {
       width: 155px;
@@ -525,18 +558,12 @@
           <div class="evidence-panel">
             <div class="evidence-card">
               <div class="photo">
-                <div class="chair" aria-label="Illustration of an imaginary chair in custody">
-                  <div class="chair-back"></div>
-                  <div class="chair-seat"></div>
-                  <div class="arm left"></div>
-                  <div class="arm right"></div>
-                  <div class="leg left"></div>
-                  <div class="leg right"></div>
-                </div>
+                <img src="./KakaoTalk_20261201_102612428.jpg" alt="A black mesh classroom chair on a tiled floor">
+                <p class="chair-speech">I’m just posing here!</p>
               </div>
               <div class="caption">
-                <span><strong>HOSTAGE</strong><br>Imaginary chair · Illustration</span>
-                <span><strong>STATUS</strong><br>Safe, cozy, fictional</span>
+                <span><strong>THE CHAIR</strong><br>Real chair · Photo reference</span>
+                <span><strong>STATUS</strong><br>Just posing, not kidnapped</span>
               </div>
             </div>
           </div>
